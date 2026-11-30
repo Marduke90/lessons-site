@@ -1,0 +1,243 @@
+/* ==========================================
+   ИНФОРМАЦИОННЫЕ СТРАНИЦЫ (legal, sro, requisites, privacy, terms)
+   ========================================== */
+
+.info-header {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E0E0E0;
+  padding: 0.75rem 0;
+}
+
+.info-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.info-header__back {
+  color: #8B6F47;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.info-header__back:hover {
+  color: #6B5437;
+}
+
+.info-card {
+  max-width: 960px;
+  margin: 2.5rem auto;
+  background: #FFFFFF;
+  padding: 3rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+}
+
+.info-card h1 {
+  font-size: 2.25rem;
+  margin-bottom: 0.75rem;
+  color: #2C2C2C;
+}
+
+.info-card__lead {
+  font-size: 1.05rem;
+  color: #666666;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #E0E0E0;
+}
+
+.info-card h2 {
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+  color: #8B6F47;
+}
+
+.info-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.info-card a {
+  color: #8B6F47;
+  text-decoration: underline;
+}
+
+.info-card a:hover {
+  color: #6B5437;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.info-block--wide {
+  margin-bottom: 2rem;
+}
+
+.info-list {
+  margin: 0 0 1.5rem;
+}
+
+.info-list dt {
+  font-weight: 600;
+  color: #2C2C2C;
+  font-size: 0.9rem;
+  margin-top: 0.9rem;
+}
+
+.info-list dd {
+  margin: 0.2rem 0 0;
+  color: #555555;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.info-list--bank {
+  background: #F5F3EF;
+  padding: 1.5rem 1.75rem;
+  border-radius: 12px;
+  border-left: 4px solid #8B6F47;
+}
+
+.info-list--bank dt {
+  margin-top: 0.75rem;
+}
+
+.info-list--bank dt:first-child {
+  margin-top: 0;
+}
+
+.clarify {
+  color: #F44336;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.status-active {
+  display: inline-block;
+  background: rgba(76, 175, 80, 0.12);
+  color: #4CAF50;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.info-hero-badge {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: linear-gradient(135deg, #8B6F47 0%, #A58B6F 100%);
+  color: #FFFFFF;
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.info-hero-badge__icon {
+  font-size: 2.5rem;
+  flex-shrink: 0;
+}
+
+.info-hero-badge strong {
+  display: block;
+  font-size: 1.15rem;
+  margin-bottom: 0.3rem;
+}
+
+.info-hero-badge span {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.info-notice {
+  background: #F5F3EF;
+  padding: 1.75rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.info-notice--inline {
+  margin-bottom: 0;
+}
+
+.info-notice .check-list li {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #555555;
+  margin-bottom: 0.6rem;
+}
+
+.info-footer-note {
+  font-size: 0.85rem;
+  color: #888888;
+  border-top: 1px solid #E0E0E0;
+  padding-top: 1.25rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   КОМПАКТНЫЙ ТЁМНЫЙ ФУТЕР
+   ========================================== */
+
+.footer--compact {
+  margin-top: 0;
+}
+
+.footer__compact-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding: 2rem 0;
+}
+
+.footer__compact-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.footer__compact-nav a {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+}
+
+.footer__compact-nav a:hover {
+  color: #D4A574;
+}
+
+.footer__compact-inner .copyright {
+  font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+  .info-card {
+    padding: 1.5rem;
+    margin: 1.5rem auto;
+  }
+  .info-card h1 {
+    font-size: 1.75rem;
+  }
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .footer__compact-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer__compact-nav {
+    justify-content: center;
+  }
+}

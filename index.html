@@ -1937,6 +1937,77 @@
     </div>
   </div>
 
+  <!-- ==========================================
+       ВСПЛЫВАЮЩАЯ КАРТОЧКА СКИДКИ (через 1 минуту)
+       ========================================== -->
+  <div class="modal discount-modal" id="modal-discount">
+    <div class="modal__overlay" onclick="closeDiscountPopup()"></div>
+    <canvas id="confetti-canvas" class="discount-confetti"></canvas>
+
+    <div class="discount-card">
+      <button class="modal__close discount-card__close" onclick="closeDiscountPopup()" aria-label="Закрыть">×</button>
+
+      <!-- Подарок (SVG) -->
+      <div class="discount-card__gift">
+        <svg viewBox="0 0 200 180" width="150" height="135" role="img" aria-label="Подарок">
+          <defs>
+            <linearGradient id="giftBox" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#A58B6F"/>
+              <stop offset="100%" stop-color="#6B5437"/>
+            </linearGradient>
+            <linearGradient id="giftRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFD97A"/>
+              <stop offset="100%" stop-color="#D4A574"/>
+            </linearGradient>
+          </defs>
+          <!-- коробка -->
+          <rect x="28" y="70" width="144" height="92" rx="10" fill="url(#giftBox)"/>
+          <!-- крышка -->
+          <rect x="18" y="52" width="164" height="30" rx="9" fill="#8B6F47"/>
+          <!-- лента вертикальная -->
+          <rect x="86" y="52" width="28" height="110" fill="url(#giftRibbon)"/>
+          <!-- лента горизонтальная -->
+          <rect x="18" y="62" width="164" height="12" fill="url(#giftRibbon)" opacity="0.9"/>
+          <!-- банты -->
+          <path d="M100 52 C70 20 40 28 48 50 C56 70 84 58 100 52 Z" fill="url(#giftRibbon)"/>
+          <path d="M100 52 C130 20 160 28 152 50 C144 70 116 58 100 52 Z" fill="url(#giftRibbon)"/>
+          <circle cx="100" cy="52" r="12" fill="#FFE9A8"/>
+          <!-- искры -->
+          <g fill="#D4A574">
+            <circle cx="28" cy="30" r="4"/>
+            <circle cx="172" cy="34" r="3"/>
+            <circle cx="20" cy="100" r="3"/>
+            <circle cx="182" cy="110" r="4"/>
+          </g>
+        </svg>
+        <span class="discount-card__spark discount-card__spark--1">✦</span>
+        <span class="discount-card__spark discount-card__spark--2">✦</span>
+        <span class="discount-card__spark discount-card__spark--3">✦</span>
+      </div>
+
+      <div class="discount-card__badge">ТОЛЬКО ДЛЯ НОВЫХ КЛИЕНТОВ</div>
+
+      <h3 class="discount-card__title">Скидка <span>100 000 ₽</span><br>на строительство дома</h3>
+
+      <p class="discount-card__text">
+        Забронируйте расчёт прямо сейчас и получите скидку 100 000 ₽
+        + 3 бонуса на выбор (проверка участка, дизайн-проект, септик и др.).
+      </p>
+
+      <div class="discount-card__terms">
+        <span>⏰ До 31 декабря 2026</span>
+        <span>✓ Без обязательств</span>
+      </div>
+
+      <button class="btn btn--primary btn--large discount-card__cta" onclick="claimDiscount()">
+        Забрать скидку
+      </button>
+      <button class="discount-card__decline" onclick="closeDiscountPopup()">
+        Нет, спасибо
+      </button>
+    </div>
+  </div>
+
   <!-- Мобильная панель -->
   <div class="mobile-bottom-panel">
     <a href="tel:+74951234567" class="mobile-btn mobile-btn--call">
