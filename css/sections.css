@@ -1,0 +1,741 @@
+/* ==========================================
+   ДОПОЛНИТЕЛЬНЫЕ СЕКЦИИ (БЛОКИ 6-20)
+   ========================================== */
+
+/* Общие отступы для секций */
+.fixed-price,
+.quality-control,
+.deadlines,
+.legal-guarantees,
+.mortgage,
+.land-check,
+.portfolio,
+.reviews,
+.process,
+.comparison,
+.team,
+.estimate-check,
+.faq,
+.final-offer {
+  padding: 5rem 0;
+}
+
+.fixed-price,
+.deadlines,
+.portfolio,
+.comparison,
+.estimate-check,
+.final-offer {
+  background: var(--color-bg-light);
+}
+
+/* ==========================================
+   БЛОК 6: ФИКСИРОВАННАЯ ЦЕНА
+   ========================================== */
+
+.fixed-price__grid,
+.quality__steps,
+.guarantees__grid,
+.land-check__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.guarantee-card {
+  background: var(--color-bg-white);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-small);
+  text-align: center;
+  transition: var(--transition);
+}
+
+.guarantee-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-medium);
+}
+
+.guarantee-card__icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.guarantee-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.guarantee-card p {
+  font-size: 0.95rem;
+  color: var(--color-text-light);
+}
+
+.payment-schedule {
+  background: var(--color-bg-white);
+  padding: 2.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-small);
+}
+
+.payment-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.payment-step {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.payment-step:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.payment-step__number {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-bg-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.payment-step__content h4 {
+  margin-bottom: 0.5rem;
+  color: var(--color-primary);
+}
+
+.payment-step__content p {
+  font-size: 0.95rem;
+  color: var(--color-text-light);
+  margin: 0;
+}
+
+/* ==========================================
+   БЛОК 7: КОНТРОЛЬ КАЧЕСТВА
+   ========================================== */
+
+.quality-step {
+  background: var(--color-bg-white);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-small);
+  text-align: center;
+  transition: var(--transition);
+  position: relative;
+}
+
+.quality-step:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-medium);
+}
+
+.quality-step__number {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-bg-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 auto 1rem;
+}
+
+.quality-step h3 {
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+}
+
+.quality-step p {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+}
+
+.quality__cta {
+  text-align: center;
+}
+
+/* ==========================================
+   БЛОК 8: СРОКИ И НЕУСТОЙКА
+   ========================================== */
+
+.deadlines__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.deadline-card,
+.penalty-card {
+  background: var(--color-bg-white);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-small);
+}
+
+.deadline-card--highlight {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  color: var(--color-bg-white);
+}
+
+.deadline-card--highlight h3 {
+  color: var(--color-bg-white);
+}
+
+.timeline-list {
+  margin-top: 1.5rem;
+}
+
+.timeline-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  gap: 1rem;
+}
+
+.timeline-value {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.penalty-card h3 {
+  margin-bottom: 1.5rem;
+}
+
+.stats-proof {
+  background: var(--color-bg-white);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+}
+
+/* ==========================================
+   БЛОК 9: ГАРАНТИИ
+   ========================================== */
+
+.guarantee-item {
+  background: var(--color-bg-white);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-small);
+}
+
+.guarantee-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.guarantee-item h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.guarantee-item p {
+  font-size: 0.95rem;
+  color: var(--color-text-light);
+  margin-bottom: 0.75rem;
+}
+
+.contract-points {
+  list-style: none;
+}
+
+/* ==========================================
+   БЛОК 10: ИПОТЕКА
+   ========================================== */
+
+.mortgage__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.mortgage-calc,
+.mortgage-info {
+  background: var(--color-bg-white);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-medium);
+}
+
+.mortgage-calc h3,
+.mortgage-info h3 {
+  margin-bottom: 1.5rem;
+}
+
+.mortgage-calc .form-group {
+  margin-bottom: 1.5rem;
+}
+
+.program-card {
+  background: var(--color-bg-light);
+  padding: 1.5rem;
+  border-radius: var(--border-radius-small);
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.program-card h4 {
+  margin-bottom: 0.75rem;
+}
+
+.program-card p {
+  font-size: 0.95rem;
+  color: var(--color-text-light);
+}
+
+.program-card__badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--color-success);
+  color: var(--color-bg-white);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ==========================================
+   БЛОК 11: ПРОВЕРКА УЧАСТКА
+   ========================================== */
+
+.check-item {
+  background: var(--color-bg-white);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-small);
+  text-align: center;
+}
+
+.check-item__icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.check-item h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.check-item p {
+  font-size: 0.95rem;
+  color: var(--color-text-light);
+}
+
+.land-check__cta {
+  margin-top: 2rem;
+}
+
+/* ==========================================
+   БЛОК 13: ОТЗЫВЫ
+   ========================================== */
+
+.reviews__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.review-card {
+  background: var(--color-bg-white);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-small);
+  transition: var(--transition);
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-medium);
+}
+
+.review-card__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.review-card__header h4 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.review-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--color-bg-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.review-card__rating {
+  color: var(--color-warning);
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.review-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.review-card__date {
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+}
+
+/* ==========================================
+   БЛОК 14: ПРОЦЕСС
+   ========================================== */
+
+.process__steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.process-step {
+  background: var(--color-bg-white);
+  padding: 2rem 1.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-small);
+  text-align: center;
+  position: relative;
+  transition: var(--transition);
+}
+
+.process-step:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-medium);
+}
+
+.process-step__number {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-bg-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 auto 1rem;
+}
+
+.process-step h3 {
+  font-size: 1.125rem;
+  margin-bottom: 0.75rem;
+}
+
+.process-step p {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+}
+
+/* ==========================================
+   БЛОК 16: КОМАНДА
+   ========================================== */
+
+.team__director {
+  margin-bottom: 2rem;
+}
+
+.team__director h3 {
+  color: var(--color-primary);
+}
+
+.team__members h4 {
+  margin-bottom: 0.5rem;
+}
+
+.team__members p {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  margin-bottom: 0.75rem;
+}
+
+/* ==========================================
+   БЛОК 18: FAQ
+   ========================================== */
+
+.faq__list {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: var(--color-bg-white);
+  border-radius: var(--border-radius-small);
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-small);
+  overflow: hidden;
+}
+
+.faq-item--highlight {
+  border: 2px solid var(--color-primary);
+}
+
+.faq-item__question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: var(--transition);
+  user-select: none;
+}
+
+.faq-item__question:hover {
+  background: var(--color-bg-light);
+}
+
+.faq-item__question h3 {
+  font-size: 1.125rem;
+  margin: 0;
+  flex: 1;
+}
+
+.faq-item__icon {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+.faq-item__answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+  padding: 0 1.5rem;
+}
+
+.faq-item.active .faq-item__answer {
+  max-height: 2000px;
+  padding-bottom: 1.5rem;
+  transition: max-height 0.5s ease-in;
+}
+
+.faq-item__answer p,
+.faq-item__answer li {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-text-light);
+}
+
+.faq-item__answer ul {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.faq-item__answer strong {
+  color: var(--color-text);
+}
+
+/* ==========================================
+   БЛОК 19: ФИНАЛЬНЫЙ ОФФЕР
+   ========================================== */
+
+.final-offer .countdown-value {
+  background: var(--color-dark-light);
+  color: var(--color-bg-white);
+}
+
+.bonus-item {
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.bonus-item:hover {
+  background: rgba(139, 111, 71, 0.05);
+}
+
+.bonus-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.btn--pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(139, 111, 71, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 20px rgba(139, 111, 71, 0);
+  }
+}
+
+/* ==========================================
+   ПОЛНОЭКРАННЫЙ ФОН HERO
+   ========================================== */
+
+/* Сам hero занимает 100% высоты экрана */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh; /* для мобильных браузеров с динамической панелью */
+}
+
+/* Контейнер фона растягивается на весь hero */
+.hero__video-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+}
+
+/* Изображение покрывает весь экран без искажений */
+.hero__bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+/* оверлей тоже на весь экран */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* старый вариант для video (если вернёте видео позже) */
+.hero__video-bg video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================
+   АДАПТИВНОСТЬ ДЛЯ НОВЫХ БЛОКОВ
+   ========================================== */
+
+@media (max-width: 1024px) {
+  .fixed-price__grid,
+  .quality__steps,
+  .guarantees__grid,
+  .land-check__grid,
+  .reviews__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .process__steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mortgage__content,
+  .deadlines__content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .fixed-price,
+  .quality-control,
+  .deadlines,
+  .legal-guarantees,
+  .mortgage,
+  .land-check,
+  .portfolio,
+  .reviews,
+  .process,
+  .comparison,
+  .team,
+  .estimate-check,
+  .faq,
+  .final-offer {
+    padding: 3rem 0;
+  }
+
+  .fixed-price__grid,
+  .quality__steps,
+  .guarantees__grid,
+  .land-check__grid,
+  .reviews__grid,
+  .process__steps {
+    grid-template-columns: 1fr;
+  }
+
+  .team__director > div {
+    grid-template-columns: 1fr !important;
+  }
+
+  .comparison__calculator > div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  .offer__main > div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  .final-offer .offer__guarantees > div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  .stats-proof .stats-grid,
+  .team__members > div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  .portfolio__gallery .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .countdown {
+    gap: 1rem;
+  }
+
+  .countdown-value {
+    font-size: 2rem;
+    min-width: 60px;
+  }
+
+  .faq-item__question h3 {
+    font-size: 1rem;
+  }
+
+  .payment-step {
+    gap: 1rem;
+  }
+
+  .timeline-item {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}

@@ -1,0 +1,466 @@
+/* ==========================================
+   ЛОГОТИП В ШАПКЕ
+   ========================================== */
+
+.header__logo-link {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.header__logo-img {
+  width: 70px;
+  height: 56px;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.header__logo-link:hover .header__logo-img {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .header__logo-img {
+    width: 58px;
+    height: 46px;
+  }
+}
+
+/* ==========================================
+   FOOTER — тёмный, премиальный
+   ========================================== */
+
+.footer {
+  background: #1E1E1E;
+  color: #FFFFFF;
+  padding: 0;
+  position: relative;
+}
+
+/* Тонкая верхняя линия-акцент */
+.footer::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, #8B6F47 0%, #D4A574 50%, #8B6F47 100%);
+}
+
+.footer a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.footer a:hover {
+  color: #D4A574;
+}
+
+/* ==========================================
+   ВЕРХ ФУТЕРА
+   ========================================== */
+
+.footer__top {
+  padding: 4rem 0 3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Логотип */
+.footer__logo-link {
+  display: inline-block;
+  line-height: 0;
+  margin-bottom: 1.5rem;
+}
+
+.footer__logo-img {
+  width: 150px;
+  height: auto;
+  max-height: 110px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+  transition: transform 0.3s ease;
+}
+
+.footer__logo-link:hover .footer__logo-img {
+  transform: translateY(-3px);
+}
+
+.footer__logo-link--small {
+  margin-bottom: 1rem;
+}
+
+.footer__logo-link--small .footer__logo-img {
+  width: 110px;
+  max-height: 80px;
+}
+
+/* Описание компании */
+.footer__desc {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 1.75rem;
+  max-width: 380px;
+}
+
+/* Кнопка */
+.footer__cta {
+  margin-bottom: 1.5rem;
+}
+
+.footer__cta .btn--primary {
+  background: #8B6F47;
+  color: #fff;
+  border: 2px solid #8B6F47;
+  box-shadow: 0 4px 14px rgba(139, 111, 71, 0.35);
+}
+
+.footer__cta .btn--primary:hover {
+  background: #A58B6F;
+  border-color: #A58B6F;
+  transform: translateY(-2px);
+}
+
+/* Бейджи */
+.footer__trust-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.footer-badge {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 165, 116, 0.3);
+  color: #D4A574;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Заголовки колонок */
+.footer-col__title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.footer-col__title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 32px;
+  height: 2px;
+  background: #D4A574;
+  border-radius: 2px;
+}
+
+/* Меню */
+.footer-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-menu li {
+  margin-bottom: 0.7rem;
+}
+
+.footer-menu a {
+  font-size: 0.9rem;
+  display: inline-block;
+}
+
+.footer-menu a:hover {
+  padding-left: 4px;
+}
+
+/* Контакты */
+.footer-contact-item {
+  display: flex;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+  align-items: flex-start;
+}
+
+.contact-icon {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.contact-label {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.contact-value {
+  font-size: 0.95rem;
+  color: #FFFFFF;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.contact-value:hover {
+  color: #D4A574;
+}
+
+.contact-note {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ==========================================
+   МЕССЕНДЖЕРЫ
+   ========================================== */
+
+.footer__social {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.footer__social-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.footer__social h4 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+.messenger-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.messenger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #FFFFFF !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.messenger-btn:hover {
+  transform: translateY(-2px);
+}
+
+.messenger-btn--whatsapp {
+  background: #25D366;
+}
+
+.messenger-btn--whatsapp:hover {
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+}
+
+.messenger-btn--telegram {
+  background: #229ED9;
+}
+
+.messenger-btn--telegram:hover {
+  box-shadow: 0 6px 18px rgba(34, 158, 217, 0.35);
+}
+
+/* ==========================================
+   ЮРИДИЧЕСКИЕ ССЫЛКИ
+   ========================================== */
+
+.footer__links {
+  padding: 2rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.footer-links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.footer-link-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: #FFFFFF !important;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-link-card:hover {
+  background: rgba(139, 111, 71, 0.15);
+  border-color: rgba(212, 165, 116, 0.4);
+  transform: translateY(-2px);
+}
+
+.footer-link-card__icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.footer-link-card__title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  flex: 1;
+}
+
+.footer-link-card__arrow {
+  color: #D4A574;
+  font-size: 1.1rem;
+  transition: transform 0.25s ease;
+}
+
+.footer-link-card:hover .footer-link-card__arrow {
+  transform: translateX(4px);
+}
+
+/* ==========================================
+   НИЗ ФУТЕРА
+   ========================================== */
+
+.footer__bottom {
+  padding: 2rem 0 2.5rem;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.bottom-grid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.bottom-col--brand {
+  max-width: 320px;
+}
+
+.copyright {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.45);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.bottom-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.bottom-menu a {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.bottom-menu a:hover {
+  color: #D4A574;
+}
+
+.footer__disclaimer {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.footer__disclaimer p {
+  margin-bottom: 0.5rem;
+}
+
+.footer__disclaimer strong {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.footer__disclaimer a {
+  color: #D4A574;
+}
+
+/* ==========================================
+   АДАПТИВНОСТЬ
+   ========================================== */
+
+@media (max-width: 1024px) {
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+  .footer-links-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer__top {
+    padding: 3rem 0 2rem;
+  }
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .footer-col--about {
+    max-width: 100%;
+  }
+  .footer__logo-img {
+    width: 140px;
+  }
+  .footer__cta,
+  .footer__cta .btn {
+    width: 100%;
+  }
+  .footer__social-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .messenger-buttons {
+    width: 100%;
+  }
+  .messenger-btn {
+    flex: 1;
+    justify-content: center;
+  }
+  .bottom-grid {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .bottom-menu {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}

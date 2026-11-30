@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Спасибо! | ЭкоСтрой</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <style>
+    .thank-you {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #F5F3EF 0%, #fff 100%);
+      text-align: center;
+      padding: 2rem 0;
+    }
+    .thank-you__box {
+      max-width: 600px;
+      background: #fff;
+      padding: 3rem 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+    .thank-you__icon {
+      font-size: 5rem;
+      margin-bottom: 1.5rem;
+    }
+    .thank-you__title {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .thank-you__text {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    .thank-you__steps {
+      background: #F5F3EF;
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="thank-you">
+    <div class="container">
+      <div class="thank-you__box">
+        <div class="thank-you__icon">✅</div>
+        <h1 class="thank-you__title">Заявка принята!</h1>
+        <p class="thank-you__text">
+          Спасибо за обращение. Наш менеджер свяжется с вами в течение 15 минут 
+          и ответит на все вопросы.
+        </p>
+
+        <div class="thank-you__steps">
+          <h3>Что происходит дальше:</h3>
+          <ol>
+            <li style="margin: 0.5rem 0;">Звонок менеджера (в течение 15 минут)</li>
+            <li style="margin: 0.5rem 0;">Обсуждение ваших планов и бюджета</li>
+            <li style="margin: 0.5rem 0;">Расчёт точной стоимости дома</li>
+            <li style="margin: 0.5rem 0;">Встреча в офисе или видеозвонок</li>
+          </ol>
+        </div>
+
+        <a href="index.html" class="btn btn--primary btn--large">Вернуться на главную</a>
+        
+        <p style="margin-top: 1.5rem; font-size: 0.875rem; color: #666;">
+          Если звонка нет больше 30 минут — позвоните нам: 
+          <a href="tel:+74951234567" style="color: #8B6F47; font-weight: 600;">+7 (495) 123-45-67</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Метрика
+    if (typeof ym !== 'undefined') {
+      ym(XXXXXXXX, 'reachGoal', 'thank_you_page');
+    }
+  </script>
+
+</body>
+</html>

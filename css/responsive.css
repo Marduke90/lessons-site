@@ -1,0 +1,717 @@
+/* ==========================================
+   RESPONSIVE DESIGN (адаптивная вёрстка)
+   ========================================== */
+
+/* ==========================================
+   TABLET (1024px и меньше)
+   ========================================== */
+
+@media (max-width: 1024px) {
+  
+  /* Typography */
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  .section__title {
+    font-size: 2rem;
+  }
+
+  .hero__title {
+    font-size: 2.5rem;
+  }
+
+  /* Header */
+  .header__nav {
+    display: none;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  /* Hero */
+  .hero__cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__trust-line {
+    gap: 1rem;
+  }
+
+  /* Stats Grid */
+  .stats__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .proof-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Preview Grid */
+  .preview-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Projects Grid */
+  .projects__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Pricing Table */
+  .breakdown-row {
+    font-size: 0.9rem;
+    padding: 0.75rem 1rem;
+  }
+
+  /* Footer */
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .legal-grid,
+  .extra-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bottom-grid {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .bottom-menu {
+    flex-direction: column;
+  }
+
+}
+
+/* ==========================================
+   MOBILE (768px и меньше)
+   ========================================== */
+
+@media (max-width: 768px) {
+
+  /* Container */
+  .container {
+    padding: 0 15px;
+  }
+
+  /* Typography */
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  .section__title {
+    font-size: 1.75rem;
+  }
+
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1rem;
+  }
+
+  /* Header */
+  .header__inner {
+    padding: 0.75rem 0;
+  }
+
+  .header__contacts {
+    display: none;
+  }
+
+  .header__logo a {
+    font-size: 1.25rem;
+  }
+
+  .header__logo img {
+    width: 35px;
+    height: 35px;
+  }
+
+  /* Mobile Menu */
+  .header__nav.active {
+    display: block;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--color-bg-white);
+    padding: 2rem;
+    z-index: 999;
+    overflow-y: auto;
+  }
+
+  .nav-menu {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .nav-menu a {
+    font-size: 1.125rem;
+    padding: 0.5rem 0;
+    width: 100%;
+  }
+
+  /* Burger Animation */
+  .burger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .burger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .burger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100svh;
+    padding-top: 60px;
+  }
+
+  .hero__content {
+    padding: 2rem 0;
+  }
+
+  .hero__cta .btn {
+    width: 100%;
+  }
+
+  .hero__trust-line {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .hero__scroll {
+    display: none;
+  }
+
+  /* Sections Padding */
+  .trust-stats,
+  .quiz-calculator,
+  .projects,
+  .pricing-breakdown {
+    padding: 3rem 0;
+  }
+
+  /* Stats Grid */
+  .stats__grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    padding: 1.5rem;
+  }
+
+  .stat-card__value {
+    font-size: 2.5rem;
+  }
+
+  /* Preview Grid */
+  .preview-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Projects */
+  .projects__filters {
+    gap: 0.5rem;
+  }
+
+  .filter-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .projects__grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Pricing Breakdown */
+  .pricing-selector {
+    text-align: left;
+  }
+
+  .pricing-selector label {
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .pricing-selector select {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .breakdown-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 1rem;
+    font-size: 0.875rem;
+  }
+
+  .breakdown-row span:first-child {
+    font-weight: 600;
+  }
+
+  .breakdown-row .price,
+  .breakdown-row .percent {
+    text-align: left;
+    margin-left: 1rem;
+  }
+
+  /* Cards */
+  .card {
+    padding: 1.5rem;
+  }
+
+  .icon-card {
+    padding: 1.5rem;
+  }
+
+  .icon-card__icon {
+    font-size: 2.5rem;
+  }
+
+  /* Modals */
+  .modal__content {
+    padding: 1.5rem;
+    max-width: 100%;
+  }
+
+  .modal__title {
+    font-size: 1.5rem;
+    margin-right: 40px;
+  }
+
+  /* Buttons */
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .btn--small {
+    width: auto;
+  }
+
+  .hero__cta .btn,
+  .projects__cta .btn {
+    width: 100%;
+  }
+
+  /* Countdown */
+  .countdown {
+    gap: 1rem;
+  }
+
+  .countdown-value {
+    font-size: 2rem;
+    min-width: 60px;
+    padding: 0.75rem 0.5rem;
+  }
+
+  .countdown-label {
+    font-size: 0.75rem;
+  }
+
+  /* Footer */
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-col--about {
+    max-width: 100%;
+  }
+
+  .footer__cta {
+    text-align: center;
+  }
+
+  .footer__trust-badges {
+    justify-content: center;
+  }
+
+  .footer-contact-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .social-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .messenger-buttons,
+  .social-buttons {
+    flex-wrap: wrap;
+  }
+
+  .messenger-btn,
+  .social-btn {
+    flex: 1 1 calc(50% - 5px);
+    min-width: 120px;
+  }
+
+  /* Mobile Bottom Panel */
+  .mobile-bottom-panel {
+    display: flex;
+  }
+
+  /* Adjust bottom padding for mobile panel */
+  body {
+    padding-bottom: 70px;
+  }
+
+  /* Scroll to top button */
+  .scroll-to-top {
+    bottom: 100px;
+    right: 15px;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+  }
+
+  /* Tables */
+  .pricing-breakdown__table,
+  .comparison-table {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Forms */
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+
+}
+
+/* ==========================================
+   SMALL MOBILE (480px и меньше)
+   ========================================== */
+
+@media (max-width: 480px) {
+
+  /* Typography */
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .section__title {
+    font-size: 1.5rem;
+  }
+
+  .hero__title {
+    font-size: 1.75rem;
+  }
+
+  .hero__subtitle {
+    font-size: 0.95rem;
+  }
+
+  /* Buttons */
+  .btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .btn--large {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+
+  /* Stats */
+  .stat-card__value {
+    font-size: 2rem;
+  }
+
+  .stat-card__label {
+    font-size: 1rem;
+  }
+
+  /* Cards */
+  .card {
+    padding: 1rem;
+  }
+
+  /* Countdown */
+  .countdown {
+    gap: 0.5rem;
+  }
+
+  .countdown-value {
+    font-size: 1.5rem;
+    min-width: 50px;
+    padding: 0.5rem;
+  }
+
+  .countdown-label {
+    font-size: 0.7rem;
+  }
+
+  /* Price Tag */
+  .price-tag__value {
+    font-size: 1.5rem;
+  }
+
+  /* Project Card */
+  .project-card__image {
+    height: 200px;
+  }
+
+  .project-card__content {
+    padding: 1rem;
+  }
+
+  .project-card__title {
+    font-size: 1.25rem;
+  }
+
+  /* Modal */
+  .modal {
+    padding: 10px;
+  }
+
+  .modal__content {
+    padding: 1rem;
+  }
+
+  .modal__close {
+    width: 35px;
+    height: 35px;
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+}
+
+/* ==========================================
+   LANDSCAPE MODE (мобильный альбомный)
+   ========================================== */
+
+@media (max-width: 768px) and (orientation: landscape) {
+
+  .hero {
+    min-height: auto;
+    padding: 100px 0 50px;
+  }
+
+  .hero__content {
+    max-width: 600px;
+  }
+
+  .hero__title {
+    font-size: 1.75rem;
+  }
+
+  .hero__subtitle {
+    font-size: 0.95rem;
+  }
+
+  .hero__trust-line {
+    display: none;
+  }
+
+}
+
+/* ==========================================
+   PRINT STYLES (для печати)
+   ========================================== */
+
+@media print {
+
+  /* Hide interactive elements */
+  .header,
+  .mobile-bottom-panel,
+  .scroll-to-top,
+  .hero__scroll,
+  .btn,
+  button,
+  .modal {
+    display: none !important;
+  }
+
+  /* Reset colors for print */
+  * {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+
+  /* Page breaks */
+  section {
+    page-break-inside: avoid;
+  }
+
+  h1, h2, h3 {
+    page-break-after: avoid;
+  }
+
+  /* Links */
+  a[href]:after {
+    content: " (" attr(href) ")";
+  }
+
+}
+
+/* ==========================================
+   ACCESSIBILITY (доступность)
+   ========================================== */
+
+/* Focus styles for keyboard navigation */
+*:focus {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+button:focus,
+a:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  :root {
+    --color-primary: #000000;
+    --color-text: #000000;
+    --color-bg-white: #FFFFFF;
+  }
+
+  .btn--primary {
+    border: 2px solid #000000;
+  }
+
+  .btn--outline {
+    border-width: 3px;
+  }
+}
+
+/* Dark mode support (optional) */
+@media (prefers-color-scheme: dark) {
+  /* Можно добавить тёмную тему, если нужно */
+  /* Пока оставляем светлую тему по умолчанию */
+}
+
+/* ==========================================
+   UTILITY CLASSES (вспомогательные классы)
+   ========================================== */
+
+/* Visibility */
+.hide-mobile {
+  display: block;
+}
+
+.show-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+
+  .show-mobile {
+    display: block !important;
+  }
+}
+
+.hide-tablet {
+  display: block;
+}
+
+.show-tablet {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .hide-tablet {
+    display: none !important;
+  }
+
+  .show-tablet {
+    display: block !important;
+  }
+}
+
+/* Text alignment */
+@media (max-width: 768px) {
+  .text-center-mobile {
+    text-align: center !important;
+  }
+
+  .text-left-mobile {
+    text-align: left !important;
+  }
+}
+
+/* Spacing */
+@media (max-width: 768px) {
+  .mb-mobile-2 {
+    margin-bottom: 2rem !important;
+  }
+
+  .mt-mobile-2 {
+    margin-top: 2rem !important;
+  }
+
+  .p-mobile-1 {
+    padding: 1rem !important;
+  }
+}
+
+/* Flexbox helpers */
+@media (max-width: 768px) {
+  .flex-column-mobile {
+    flex-direction: column !important;
+  }
+
+  .flex-wrap-mobile {
+    flex-wrap: wrap !important;
+  }
+}

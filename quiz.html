@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Расчёт стоимости дома за 2 минуты | ЭкоСтрой</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <style>
+    /* Специфичные стили для квиза */
+    .quiz-page {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #F5F3EF 0%, #fff 100%);
+      padding: 2rem 0;
+    }
+
+    .quiz-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .quiz-header {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .progress-step {
+      flex: 1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .progress-step.active {
+      background: white;
+    }
+
+    .quiz-body {
+      padding: 3rem 2rem;
+    }
+
+    .quiz-step {
+      display: none;
+      animation: fadeIn 0.3s;
+    }
+
+    .quiz-step.active {
+      display: block;
+    }
+
+    .step-title {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+      color: var(--color-dark);
+    }
+
+    .step-subtitle {
+      color: var(--color-text-light);
+      margin-bottom: 2rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .quiz-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      border: 2px solid var(--color-border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+      background: white;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--color-primary);
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(139, 111, 71, 0.1);
+    }
+
+    .quiz-option.selected {
+      border-color: var(--color-primary);
+      background: rgba(139, 111, 71, 0.05);
+    }
+
+    .quiz-option__icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-option__title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .quiz-option__desc {
+      font-size: 0.875rem;
+      color: var(--color-text-light);
+    }
+
+    .quiz-input {
+      margin-bottom: 2rem;
+    }
+
+    .quiz-input label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .quiz-input input,
+    .quiz-input select {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid var(--color-border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .quiz-navigation {
+      display: flex;
+      gap: 1rem;
+      justify-content: space-between;
+      padding-top: 2rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .quiz-result {
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .result-price {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin: 2rem 0;
+    }
+
+    .result-breakdown {
+      text-align: left;
+      background: var(--color-bg-light);
+      padding: 2rem;
+      border-radius: 12px;
+      margin: 2rem 0;
+    }
+
+    .result-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-body {
+        padding: 2rem 1rem;
+      }
+
+      .step-title {
+        font-size: 1.5rem;
+      }
+
+      .result-price {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-page">
+    <div class="container">
+      
+      <div class="quiz-container">
+        
+        <!-- Шапка квиза -->
+        <div class="quiz-header">
+          <div class="quiz-progress">
+            <div class="progress-step active" id="progress-1"></div>
+            <div class="progress-step" id="progress-2"></div>
+            <div class="progress-step" id="progress-3"></div>
+            <div class="progress-step" id="progress-4"></div>
+            <div class="progress-step" id="progress-5"></div>
+            <div class="progress-step" id="progress-6"></div>
+            <div class="progress-step" id="progress-7"></div>
+          </div>
+          <h1 id="quiz-step-counter">Шаг 1 из 7</h1>
+        </div>
+
+        <!-- Тело квиза -->
+        <div class="quiz-body">
+          
+          <!-- Шаг 1: Материал -->
+          <div class="quiz-step active" id="step-1">
+            <h2 class="step-title">Из какого материала планируете строить?</h2>
+            <p class="step-subtitle">Выберите один вариант</p>
+            
+            <div class="quiz-options">
+              <div class="quiz-option" data-value="frame" onclick="selectOption('material', 'frame')">
+                <div class="quiz-option__icon">🏗️</div>
+                <div class="quiz-option__title">Каркасный</div>
+                <div class="quiz-option__desc">От 25 000 ₽/м²</div>
+              </div>
+
+              <div class="quiz-option" data-value="timber" onclick="selectOption('material', 'timber')">
+                <div class="quiz-option__icon">🪵</div>
+                <div class="quiz-option__title">Профилированный брус</div>
+                <div class="quiz-option__desc">От 35 000 ₽/м²</div>
+              </div>
+
+              <div class="quiz-option" data-value="glulam" onclick="selectOption('material', 'glulam')">
+                <div class="quiz-option__icon">🏘️</div>
+                <div class="quiz-option__title">Клеёный брус</div>
+                <div class="quiz-option__desc">От 50 000 ₽/м²</div>
+              </div>
+
+              <div class="quiz-option" data-value="log" onclick="selectOption('material', 'log')">
+                <div class="quiz-option__icon">🌲</div>
+                <div class="quiz-option__title">Оцилиндрованное бревно</div>
+                <div class="quiz-option__desc">От 40 000 ₽/м²</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Шаг 2: Площадь -->
+          <div class="quiz-step" id="step-2">
+            <h2 class="step-title">Какая площадь дома вам нужна?</h2>
+            <p class="step-subtitle">Укажите общую площадь в м²</p>
+            
+            <div class="quiz-input">
+              <label>Площадь дома (м²):</label>
+              <input type="number" id="area" min="80" max="300" value="120" 
+                     oninput="updateAreaDisplay(this.value)">
+              <p id="area-display" style="margin-top: 0.5rem; color: var(--color-text-light);">
+                120 м² — это 3 спальни, гостиная, кухня, 2 санузла
+              </p>
+            </div>
+
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="setArea(100)">
+                <div class="quiz-option__title">100 м²</div>
+                <div class="quiz-option__desc">2-3 спальни</div>
+              </div>
+
+              <div class="quiz-option" onclick="setArea(120)">
+                <div class="quiz-option__title">120 м²</div>
+                <div class="quiz-option__desc">3 спальни</div>
+              </div>
+
+              <div class="quiz-option" onclick="setArea(150)">
+                <div class="quiz-option__title">150 м²</div>
+                <div class="quiz-option__desc">4 спальни</div>
+              </div>
+
+              <div class="quiz-option" onclick="setArea(200)">
+                <div class="quiz-option__title">200 м²</div>
+                <div class="quiz-option__desc">5+ спален</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Шаг 3: Этажность -->
+          <div class="quiz-step" id="step-3">
+            <h2 class="step-title">Сколько этажей?</h2>
+            <p class="step-subtitle">Выберите один вариант</p>
+            
+            <div class="quiz-options">
+              <div class="quiz-option" data-value="1" onclick="selectOption('floors', 1)">
+                <div class="quiz-option__icon">🏠</div>
+                <div class="quiz-option__title">1 этаж</div>
+                <div class="quiz-option__desc">Удобно для пожилых</div>
+              </div>
+
+              <div class="quiz-option" data-value="2" onclick="selectOption('floors', 2)">
+                <div class="quiz-option__icon">🏡</div>
+                <div class="quiz-option__title">2 этажа</div>
+                <div class="quiz-option__desc">Классический вариант</div>
+              </div>
+
+              <div class="quiz-option" data-value="1.5" onclick="selectOption('floors', 1.5)">
+                <div class="quiz-option__icon">🏘️</div>
+                <div class="quiz-option__title">1 этаж + мансарда</div>
+                <div class="quiz-option__desc">Экономия бюджета</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Шаг 4: Комплектация -->
+          <div class="quiz-step" id="step-4">
+            <h2 class="step-title">Какая комплектация?</h2>
+            <p class="step-subtitle">Что входит в стоимость</p>
+            
+            <div class="quiz-options" style="grid-template-columns: 1fr;">
+              <div class="quiz-option" data-value="foundation" onclick="selectOption('completion', 'foundation')">
+                <div class="quiz-option__title">Фундамент + коробка</div>
+                <div class="quiz-option__desc">Только фундамент, стены, кровля. Без отделки и коммуникаций</div>
+              </div>
+
+              <div class="quiz-option" data-value="walls" onclick="selectOption('completion', 'walls')">
+                <div class="quiz-option__title">Дом под отделку</div>
+                <div class="quiz-option__desc">+ окна, двери, инженерия. Без внутренней отделки</div>
+              </div>
+
+              <div class="quiz-option" data-value="turnkey" onclick="selectOption('completion', 'turnkey')">
+                <div class="quiz-option__title">Под ключ</div>
+                <div class="quiz-option__desc">Всё включено. Можно въезжать и жить</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Шаг 5: Участок -->
+          <div class="quiz-step" id="step-5">
+            <h2 class="step-title">У вас есть участок?</h2>
+            <p class="step-subtitle">Это влияет на выбор фундамента</p>
+            
+            <div class="quiz-options">
+              <div class="quiz-option" data-value="yes" onclick="selectOption('land', 'yes')">
+                <div class="quiz-option__icon">✅</div>
+                <div class="quiz-option__title">Да, есть</div>
+                <div class="quiz-option__desc">Уже купили участок</div>
+              </div>
+
+              <div class="quiz-option" data-value="no" onclick="selectOption('land', 'no')">
+                <div class="quiz-option__icon">🔍</div>
+                <div class="quiz-option__title">Нет, ищу</div>
+                <div class="quiz-option__desc">Поможем подобрать</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Шаг 6: Срочность -->
+          <div class="quiz-step" id="step-6">
+            <h2 class="step-title">Когда планируете начать стройку?</h2>
+            <p class="step-subtitle">Это важно для планирования бригады</p>
+            
+            <div class="quiz-options">
+              <div class="quiz-option" data-value="asap" onclick="selectOption('timing', 'asap')">
+                <div class="quiz-option__icon">🏃</div>
+                <div class="quiz-option__title">Как можно скорее</div>
+                <div class="quiz-option__desc">В течение 1-2 месяцев</div>
+              </div>
+
+              <div class="quiz-option" data-value="spring" onclick="selectOption('timing', 'spring')">
+                <div class="quiz-option__icon">🌸</div>
+                <div class="quiz-option__title">Весной 2027</div>
+                <div class="quiz-option__desc">Март-май</div>
+              </div>
+
+              <div class="quiz-option" data-value="later" onclick="selectOption('timing', 'later')">
+                <div class="quiz-option__icon">📅</div>
+                <div class="quiz-option__title">Позже</div>
+                <div class="quiz-option__desc">Пока изучаю варианты</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Шаг 7: Контакты -->
+          <div class="quiz-step" id="step-7">
+            <h2 class="step-title">Куда отправить расчёт?</h2>
+            <p class="step-subtitle">Получите точный расчёт и 3 подходящих проекта</p>
+            
+            <div class="quiz-input">
+              <label>Ваше имя:</label>
+              <input type="text" id="name" placeholder="Иван" required>
+            </div>
+
+            <div class="quiz-input">
+              <label>Телефон:</label>
+              <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
+            </div>
+
+            <div class="quiz-input">
+              <label>Email (опционально):</label>
+              <input type="email" id="email" placeholder="ivan@example.com">
+            </div>
+
+            <div class="quiz-input">
+              <label>
+                <input type="checkbox" id="agree" required>
+                Согласен с <a href="privacy.html" target="_blank">политикой конфиденциальности</a>
+              </label>
+            </div>
+          </div>
+
+          <!-- Навигация -->
+          <div class="quiz-navigation">
+            <button class="btn btn--outline" id="prev-btn" onclick="prevStep()" style="display: none;">
+              Назад
+            </button>
+            <button class="btn btn--primary btn--large" id="next-btn" onclick="nextStep()">
+              Далее
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Результат -->
+        <div class="quiz-result" id="quiz-result" style="display: none;">
+          <h2>Ваш дом под ключ:</h2>
+          <div class="result-price" id="result-price">4 200 000 ₽</div>
+          <p id="result-range">Диапазон: 3 570 000 – 4 830 000 ₽</p>
+
+          <div class="result-breakdown">
+            <h3>Что входит:</h3>
+            <ul class="check-list" id="result-details"></ul>
+          </div>
+
+          <div class="result-cta">
+            <button class="btn btn--primary btn--large" onclick="window.location.href='thank-you.html?quiz=true'">
+              Получить консультацию
+            </button>
+            <button class="btn btn--outline" onclick="restartQuiz()">
+              Пересчитать с другими параметрами
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Данные квиза
+    const quizData = {
+      material: null,
+      area: 120,
+      floors: null,
+      completion: null,
+      land: null,
+      timing: null,
+      name: '',
+      phone: '',
+      email: ''
+    };
+
+    let currentStep = 1;
+    const totalSteps = 7;
+
+    // Выбор опции
+    function selectOption(key, value) {
+      quizData[key] = value;
+
+      // Визуально выделить выбранную опцию
+      const step = document.getElementById(`step-${currentStep}`);
+      const options = step.querySelectorAll('.quiz-option');
+      options.forEach(opt => {
+        if (opt.dataset.value == value) {
+          opt.classList.add('selected');
+        } else {
+          opt.classList.remove('selected');
+        }
+      });
+
+      // Автоматически перейти к следующему шагу (для первых шагов)
+      if (currentStep < 6) {
+        setTimeout(() => nextStep(), 300);
+      }
+    }
+
+    // Установить площадь
+    function setArea(area) {
+      document.getElementById('area').value = area;
+      updateAreaDisplay(area);
+      setTimeout(() => nextStep(), 300);
+    }
+
+    // Обновить описание площади
+    function updateAreaDisplay(area) {
+      quizData.area = parseInt(area);
+      const display = document.getElementById('area-display');
+      
+      if (area < 100) {
+        display.textContent = `${area} м² — компактный дом, 2 спальни`;
+      } else if (area <= 120) {
+        display.textContent = `${area} м² — 3 спальни, гостиная, кухня, 2 санузла`;
+      } else if (area <= 150) {
+        display.textContent = `${area} м² — 4 спальни, просторная гостиная, кабинет`;
+      } else {
+        display.textContent = `${area} м² — большой дом, 5+ спален, несколько санузлов`;
+      }
+    }
+
+    // Следующий шаг
+    function nextStep() {
+      // Валидация текущего шага
+      if (!validateStep(currentStep)) {
+        return;
+      }
+
+      // Скрыть текущий шаг
+      document.getElementById(`step-${currentStep}`).classList.remove('active');
+      
+      // Увеличить счётчик
+      currentStep++;
+
+      if (currentStep > totalSteps) {
+        // Показать результат
+        calculateResult();
+        return;
+      }
+
+      // Показать следующий шаг
+      document.getElementById(`step-${currentStep}`).classList.add('active');
+      updateProgress();
+      updateNavigation();
+    }
+
+    // Предыдущий шаг
+    function prevStep() {
+      document.getElementById(`step-${currentStep}`).classList.remove('active');
+      currentStep--;
+      document.getElementById(`step-${currentStep}`).classList.add('active');
+      updateProgress();
+      updateNavigation();
+    }
+
+    // Обновить прогресс-бар
+    function updateProgress() {
+      for (let i = 1; i <= totalSteps; i++) {
+        const progressStep = document.getElementById(`progress-${i}`);
+        if (i <= currentStep) {
+          progressStep.classList.add('active');
+        } else {
+          progressStep.classList.remove('active');
+        }
+      }
+      document.getElementById('quiz-step-counter').textContent = `Шаг ${currentStep} из ${totalSteps}`;
+    }
+
+    // Обновить навигацию
+    function updateNavigation() {
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+
+      if (currentStep === 1) {
+        prevBtn.style.display = 'none';
+      } else {
+        prevBtn.style.display = 'block';
+      }
+
+      if (currentStep === totalSteps) {
+        nextBtn.textContent = 'Показать результат';
+      } else {
+        nextBtn.textContent = 'Далее';
+      }
+    }
+
+    // Валидация шага
+    function validateStep(step) {
+      switch(step) {
+        case 1:
+          if (!quizData.material) {
+            alert('Выберите материал');
+            return false;
+          }
+          break;
+        case 2:
+          if (!quizData.area || quizData.area < 80) {
+            alert('Укажите площадь (минимум 80 м²)');
+            return false;
+          }
+          break;
+        case 3:
+          if (!quizData.floors) {
+            alert('Выберите этажность');
+            return false;
+          }
+          break;
+        case 4:
+          if (!quizData.completion) {
+            alert('Выберите комплектацию');
+            return false;
+          }
+          break;
+        case 5:
+          if (!quizData.land) {
+            alert('Укажите, есть ли участок');
+            return false;
+          }
+          break;
+        case 6:
+          if (!quizData.timing) {
+            alert('Укажите сроки начала стройки');
+            return false;
+          }
+          break;
+        case 7:
+          quizData.name = document.getElementById('name').value;
+          quizData.phone = document.getElementById('phone').value;
+          quizData.email = document.getElementById('email').value;
+          
+          if (!quizData.name || !quizData.phone) {
+            alert('Заполните имя и телефон');
+            return false;
+          }
+          
+          if (!document.getElementById('agree').checked) {
+            alert('Необходимо согласие с политикой конфиденциальности');
+            return false;
+          }
+          break;
+      }
+      return true;
+    }
+
+    // Расчёт результата
+    function calculateResult() {
+      // Базовые цены за м²
+      const basePrices = {
+        'frame': { 'foundation': 15000, 'walls': 20000, 'turnkey': 35000 },
+        'timber': { 'foundation': 18000, 'walls': 25000, 'turnkey': 42000 },
+        'glulam': { 'foundation': 20000, 'walls': 35000, 'turnkey': 60000 },
+        'log': { 'foundation': 19000, 'walls': 30000, 'turnkey': 50000 }
+      };
+
+      const pricePerSqm = basePrices[quizData.material][quizData.completion];
+      let totalPrice = quizData.area * pricePerSqm;
+
+      // Коэффициент этажности
+      if (quizData.floors === 2) totalPrice *= 1.1;
+      if (quizData.floors === 1.5) totalPrice *= 1.05;
+
+      // Скидка при срочном старте
+      if (quizData.timing === 'asap') {
+        totalPrice *= 0.95; // -5% за быстрый старт (загрузим бригаду)
+      }
+
+      const minPrice = Math.round(totalPrice * 0.85);
+      const maxPrice = Math.round(totalPrice * 1.15);
+
+      // Показать результат
+      document.querySelector('.quiz-body').style.display = 'none';
+      document.getElementById('quiz-result').style.display = 'block';
+      document.getElementById('result-price').textContent = formatPrice(Math.round(totalPrice));
+      document.getElementById('result-range').textContent = `Диапазон: ${formatPrice(minPrice)} – ${formatPrice(maxPrice)}`;
+
+      // Детали
+      const materials = {
+        'frame': 'Каркасный дом',
+        'timber': 'Дом из профилированного бруса',
+        'glulam': 'Дом из клеёного бруса',
+        'log': 'Дом из оцилиндрованного бревна'
+      };
+
+      const completions = {
+        'foundation': ['Фундамент', 'Коробка дома', 'Кровля'],
+        'walls': ['Фундамент', 'Коробка', 'Кровля', 'Окна и двери', 'Инженерия'],
+        'turnkey': ['Фундамент', 'Коробка', 'Кровля', 'Окна и двери', 'Инженерия', 'Внутренняя отделка', 'Внешняя отделка', 'Лестница']
+      };
+
+      let detailsHTML = `<li>${materials[quizData.material]}</li>`;
+      detailsHTML += `<li>Площадь: ${quizData.area} м²</li>`;
+      detailsHTML += `<li>Этажей: ${quizData.floors}</li>`;
+      completions[quizData.completion].forEach(item => {
+        detailsHTML += `<li>${item}</li>`;
+      });
+
+      document.getElementById('result-details').innerHTML = detailsHTML;
+
+      // Отправить данные (заглушка)
+      console.log('Quiz data:', quizData);
+      console.log('Calculated price:', totalPrice);
+
+      // Метрика
+      if (typeof ym !== 'undefined') {
+        ym(XXXXXXXX, 'reachGoal', 'quiz_complete');
+      }
+
+      // Скролл наверх
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Перезапустить квиз
+    function restartQuiz() {
+      currentStep = 1;
+      
+      // Сбросить данные
+      for (let key in quizData) {
+        if (key !== 'area') {
+          quizData[key] = null;
+        }
+      }
+
+      // Скрыть результат
+      document.getElementById('quiz-result').style.display = 'none';
+      document.querySelector('.quiz-body').style.display = 'block';
+
+      // Показать первый шаг
+      document.querySelectorAll('.quiz-step').forEach(step => step.classList.remove('active'));
+      document.getElementById('step-1').classList.add('active');
+
+      // Убрать выделение опций
+      document.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected'));
+
+      updateProgress();
+      updateNavigation();
+
+      // Скролл наверх
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Форматирование цены
+    function formatPrice(price) {
+      return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+    }
+
+    // Инициализация
+    updateProgress();
+    updateNavigation();
+  </script>
+
+</body>
+</html>
