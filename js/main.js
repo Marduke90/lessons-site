@@ -80,6 +80,16 @@ function initMobileMenu() {
       body.classList.remove('menu-open');
     }
   });
+
+  // Закрыть меню по клавише Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const body = document.body;
+      if (body.classList.contains('menu-open')) {
+        toggleMobileMenu();
+      }
+    }
+  });
 }
 
 /* ==========================================

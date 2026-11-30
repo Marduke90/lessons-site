@@ -16,6 +16,11 @@
   
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="images/Gemini_Generated_Image_8aubqt8aubqt8aub.jpg">
+
+  <!-- Предзагрузка ключевых ресурсов (ускоряет первую загрузку) -->
+  <link rel="preload" as="image" href="images/ekostroy-logo.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="images/gemini-3.1-flash-lite-image (nano-banana-2-lite)_b_создай_изображение_ч.jpeg">
+  <link rel="preload" as="style" href="css/style.css">
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,9 +36,34 @@
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/discount-popup.css">
+  <link rel="stylesheet" href="css/preloader.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+
+  <!-- ==========================================
+       ПРЕЛОАДЕР (значок загрузки)
+       ========================================== -->
+  <div class="preloader" id="preloader" role="status" aria-live="polite">
+    <div class="preloader__inner">
+      <div class="preloader__spinner">
+        <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+          <circle class="preloader__track" cx="60" cy="60" r="52"></circle>
+          <circle class="preloader__arc" cx="60" cy="60" r="52"></circle>
+          <circle class="preloader__dot" cx="60" cy="8" r="6"></circle>
+        </svg>
+        <img src="images/ekostroy-logo.svg" alt="" class="preloader__logo">
+      </div>
+
+      <div class="preloader__title">ЭкоСтрой</div>
+      <div class="preloader__subtitle">Готовим ваш дом к просмотру...</div>
+
+      <div class="preloader__progress">
+        <div class="preloader__progress-bar" id="preloader-bar"></div>
+      </div>
+      <div class="preloader__percent" id="preloader-percent">0%</div>
+    </div>
+  </div>
 
   <!-- ==========================================
        HEADER (липкая шапка)
@@ -108,8 +138,8 @@
           <button class="btn btn--primary btn--large" onclick="openModal('calculator')">
             Рассчитать стоимость за 2 минуты
           </button>
-          <button class="btn btn--outline btn--large" onclick="openModal('callback')">
-            Получить консультацию
+          <button class="btn btn--hero-consult btn--large" onclick="openModal('callback')">
+            📞 Получить консультацию
           </button>
         </div>
 
@@ -2044,6 +2074,7 @@
   <script src="js/calculators.js"></script>
   <script src="js/modals.js"></script>
   <script src="js/discount-popup.js"></script>
+  <script src="js/preloader.js"></script>
 
   <script>
     // Инициализация AOS (с проверкой на случай отсутствия сети)

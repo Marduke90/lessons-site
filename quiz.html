@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/info-pages.css">
+  <link rel="stylesheet" href="css/preloader.css">
   <link rel="stylesheet" href="css/responsive.css">
   
   <style>
@@ -204,6 +205,25 @@
   </style>
 </head>
 <body>
+
+  <!-- ПРЕЛОАДЕР -->
+  <div class="preloader" id="preloader" role="status" aria-live="polite">
+    <div class="preloader__inner">
+      <div class="preloader__spinner">
+        <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+          <circle class="preloader__track" cx="60" cy="60" r="52"></circle>
+          <circle class="preloader__arc" cx="60" cy="60" r="52"></circle>
+          <circle class="preloader__dot" cx="60" cy="8" r="6"></circle>
+        </svg>
+        <img src="images/ekostroy-logo.svg" alt="" class="preloader__logo">
+      </div>
+      <div class="preloader__title">ЭкоСтрой</div>
+      <div class="preloader__subtitle">Готовим страницу к просмотру...</div>
+      <div class="preloader__progress"><div class="preloader__progress-bar" id="preloader-bar"></div></div>
+      <div class="preloader__percent" id="preloader-percent">0%</div>
+    </div>
+  </div>
+
 
   <header class="info-header">
     <div class="container">
@@ -756,6 +776,8 @@
     updateProgress();
     updateNavigation();
   </script>
+
+  <script src="js/preloader.js"></script>
 
 </body>
 </html>
