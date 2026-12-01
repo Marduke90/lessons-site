@@ -718,10 +718,6 @@
   overflow: hidden;
 }
 
-.faq-item--highlight {
-  border: 2px solid var(--color-primary);
-}
-
 .faq-item__question {
   display: flex;
   justify-content: space-between;
