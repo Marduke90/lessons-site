@@ -1,0 +1,33 @@
+{
+  "name": "ecostroy-landing",
+  "version": "1.0.0",
+  "description": "Landing page for EcoStroy - wooden house construction in Moscow region",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'No build step required for static site'",
+    "lint": "npx eslint js/ --ext .js && npx stylelint css/**/*.css",
+    "lint:fix": "npx eslint js/ --ext .js --fix && npx stylelint css/**/*.css --fix",
+    "validate:html": "npx html-validate index.html quiz.html thank-you.html privacy.html terms.html legal.html sro.html requisites.html",
+    "test": "echo 'No tests configured yet'"
+  },
+  "keywords": [
+    "landing-page",
+    "construction",
+    "wooden-houses",
+    "ecostroy"
+  ],
+  "author": "EcoStroy",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "stylelint": "^16.2.0",
+    "html-validate": "^8.15.0",
+    "serve": "^14.2.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

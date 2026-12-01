@@ -1,0 +1,24 @@
+s="preview-icon">📞</div>
+              <h4>Звонок эксперта</h4>
+              <p>Ответим на вопросы в течение 15 минут</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sectionclass="final-offer" id="final-offer">
+      <div class="container">
+        <h2 class="section__title center" data-aos="fade-up">
+          Акция до 31 декабря:<br />
+          <span class="accent">−100 000 ₽ + 3 бонуса на выбор</span>
+        </h2>
+
+        <div
+          class="offer__timer"
+          data-aos="fade-up"
+          data-aos-delay="100"
+          style="
+            text-align: center;
+            background: #2c2c2c;
+            color: #fff;
+            padding: 2rem;
+          

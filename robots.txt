@@ -1,0 +1,14 @@
+# robots.txt for EcoStroy
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://ecostroy-mo.ru/sitemap.xml
+
+# Disallow admin/service paths
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Disallow: /*.pdf$
+Disallow: /*.doc$
+Disallow: /*.docx$
