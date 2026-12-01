@@ -5,33 +5,30 @@
 (function () {
   'use strict';
 
-  var POPUP_DELAY = 5000; // 1 минута после загрузки
-  var STORAGE_KEY = 'ecostroy_discount_popup_shown';
+  var POPUP_DELAY = 5000; // 1 минута после загрузки страницы
 
   var canvas = document.getElementById('confetti-canvas');
   var modal = document.getElementById('modal-discount');
   var animationId = null;
   var particles = [];
+  var popupShown = false;
+  var startedAt = Date.now();
 
   /* ---------- Показ окна ---------- */
   function showDiscountPopup() {
-    if (!modal) return;
+    if (!modal || popupShown) return;
+    popupShown = true;
 
-    // Не показываем повторно в рамках одной сессии
-    try {
-      if (sessionStorage.getItem(STORAGE_KEY) === '1') return;
-      sessionStorage.setItem(STORAGE_KEY, '1');
-    } catch (e) {
-      // sessionStorage может быть недоступен — продолжаем без него
-    }
+    console.log('[ЭкоСтрой] Окно со скидкой показано через ' + Math.round((Date.now() - startedAt) / 1000) + ' сек.');
 
+    // Показываем при каждой загрузке страницы (без блокировки по сессии)
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
 
     launchConfetti();
 
     if (typeof ym !== 'undefined') {
-      ym(XXXXXXXX, 'reachGoal', 'discount_popup_show');
+      ym('XXXXXXXX', 'reachGoal', 'discount_popup_show');
     }
   }
 
@@ -52,7 +49,7 @@
     }
 
     if (typeof ym !== 'undefined') {
-      ym(XXXXXXXX, 'reachGoal', 'discount_popup_claim');
+      ym('XXXXXXXX', 'reachGoal', 'discount_popup_claim');
     }
   };
 
@@ -176,9 +173,11 @@
     }
   });
 
-  /* ---------- Запуск таймера ---------- */
+  /* ---------- Запуск таймера (с несколькими страховками) ---------- */
   function init() {
-    setTimeout(showDiscountPopup, POPUP_DELAY);
+    setTimeout(function () {
+      if (!popupShown) showDiscountPopup();
+    }, POPUP_DELAY);
   }
 
   if (document.readyState === 'loading') {
@@ -186,4 +185,18 @@
   } else {
     init();
   }
+
+  // Страховка 1: если DOMContentLoaded не сработал
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      if (!popupShown) showDiscountPopup();
+    }, POPUP_DELAY);
+  });
+
+  // Страховка 2: периодическая проверка (на случай сброса таймеров)
+  setInterval(function () {
+    if (!popupShown && Date.now() - startedAt >= POPUP_DELAY) {
+      showDiscountPopup();
+    }
+  }, 10000);
 })();

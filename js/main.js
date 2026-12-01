@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', function() {
   initScrollToTop();
   initProjectFilters();
   initCountdownTimer();
+  initStickyStack();
   initFAQ();
   initFormValidation();
   initYandexMetrika();
@@ -244,6 +245,73 @@ function updateCountdown() {
 }
 
 /* ==========================================
+   ЛИПКИЕ КАРТОЧКИ (эффект наложения)
+   ========================================== */
+
+function initStickyStack() {
+  const cards = document.querySelectorAll('.stack-card');
+  if (cards.length === 0) return;
+
+  const topOffset = window.innerWidth <= 768 ? 76 : 96;
+
+  function updateStack() {
+    let activeIndex = -1;
+
+    cards.forEach((card, i) => {
+      if (card.getBoundingClientRect().top <= topOffset + 10) {
+        activeIndex = i;
+      }
+    });
+
+    cards.forEach((card, i) => {
+      if (activeIndex < 0) {
+        card.style.transform = '';
+        card.style.opacity = '1';
+        return;
+      }
+
+      const distance = activeIndex - i;
+      if (distance > 0) {
+        // Предыдущие карточки слегка сжимаются и приглушаются
+        card.style.transform = 'scale(' + (1 - Math.min(distance, 3) * 0.025) + ')';
+        card.style.opacity = String(1 - Math.min(distance, 3) * 0.12);
+      } else {
+        card.style.transform = '';
+        card.style.opacity = '1';
+      }
+    });
+  }
+
+  const onScroll = throttle(updateStack, 60);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  updateStack();
+}
+
+/* ==========================================
+   FLIP-КАРТОЧКИ (контроль качества)
+   ========================================== */
+
+function toggleQualityCard(card) {
+  if (!card) return;
+
+  const isToggled = card.classList.contains('flipped');
+
+  // Закрываем остальные карточки
+  document.querySelectorAll('.quality-step.flipped').forEach(item => {
+    item.classList.remove('flipped');
+  });
+
+  if (!isToggled) {
+    card.classList.add('flipped');
+  }
+
+  if (typeof ym !== 'undefined') {
+    ym('XXXXXXXX', 'reachGoal', 'quality_card_flip');
+  }
+}
+
+/* ==========================================
    FAQ АККОРДЕОН
    ========================================== */
 
@@ -402,7 +470,7 @@ function submitCallback(event) {
 
     // Отправить событие в Яндекс.Метрику
     if (typeof ym !== 'undefined') {
-      ym(XXXXXXXX, 'reachGoal', 'callback_submit');
+      ym('XXXXXXXX', 'reachGoal', 'callback_submit');
     }
   }, 1000);
 }
@@ -423,7 +491,7 @@ function submitCalculator(event) {
     window.location.href = 'thank-you.html?calculator=true';
 
     if (typeof ym !== 'undefined') {
-      ym(XXXXXXXX, 'reachGoal', 'calculator_submit');
+      ym('XXXXXXXX', 'reachGoal', 'calculator_submit');
     }
   }, 1000);
 }
@@ -504,7 +572,7 @@ function initYandexMetrika() {
   document.querySelectorAll('a[href^="tel:"]').forEach(link => {
     link.addEventListener('click', () => {
       if (typeof ym !== 'undefined') {
-        ym(XXXXXXXX, 'reachGoal', 'phone_click');
+        ym('XXXXXXXX', 'reachGoal', 'phone_click');
       }
     });
   });
@@ -513,7 +581,7 @@ function initYandexMetrika() {
   document.querySelectorAll('a[href*="wa.me"], a[href*="t.me"]').forEach(link => {
     link.addEventListener('click', () => {
       if (typeof ym !== 'undefined') {
-        ym(XXXXXXXX, 'reachGoal', 'messenger_click');
+        ym('XXXXXXXX', 'reachGoal', 'messenger_click');
       }
     });
   });
@@ -524,15 +592,15 @@ function initYandexMetrika() {
     timeOnPage += 10;
     
     if (timeOnPage === 30 && typeof ym !== 'undefined') {
-      ym(XXXXXXXX, 'reachGoal', 'time_30sec');
+      ym('XXXXXXXX', 'reachGoal', 'time_30sec');
     }
     
     if (timeOnPage === 60 && typeof ym !== 'undefined') {
-      ym(XXXXXXXX, 'reachGoal', 'time_1min');
+      ym('XXXXXXXX', 'reachGoal', 'time_1min');
     }
 
     if (timeOnPage === 180 && typeof ym !== 'undefined') {
-      ym(XXXXXXXX, 'reachGoal', 'time_3min');
+      ym('XXXXXXXX', 'reachGoal', 'time_3min');
     }
   }, 10000);
 
@@ -548,14 +616,14 @@ function initYandexMetrika() {
     if (scrollPercent >= 50 && !scrollTracked['50']) {
       scrollTracked['50'] = true;
       if (typeof ym !== 'undefined') {
-        ym(XXXXXXXX, 'reachGoal', 'scroll_50');
+        ym('XXXXXXXX', 'reachGoal', 'scroll_50');
       }
     }
 
     if (scrollPercent >= 90 && !scrollTracked['100']) {
       scrollTracked['100'] = true;
       if (typeof ym !== 'undefined') {
-        ym(XXXXXXXX, 'reachGoal', 'scroll_100');
+        ym('XXXXXXXX', 'reachGoal', 'scroll_100');
       }
     }
   });
@@ -638,6 +706,7 @@ window.toggleMobileMenu = toggleMobileMenu;
 window.scrollToSection = scrollToSection;
 window.scrollToTop = scrollToTop;
 window.toggleFAQ = toggleFAQ;
+window.toggleQualityCard = toggleQualityCard;
 window.submitCallback = submitCallback;
 window.submitCalculator = submitCalculator;
 window.showNotification = showNotification;

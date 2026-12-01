@@ -127,7 +127,7 @@ function calculateMortgage() {
 
   // Метрика
   if (typeof ym !== 'undefined') {
-    ym(XXXXXXXX, 'reachGoal', 'mortgage_calculate');
+    ym('XXXXXXXX', 'reachGoal', 'mortgage_calculate');
   }
 }
 
@@ -223,7 +223,7 @@ function calculateComparison() {
 
   // Метрика
   if (typeof ym !== 'undefined') {
-    ym(XXXXXXXX, 'reachGoal', 'comparison_calculate');
+    ym('XXXXXXXX', 'reachGoal', 'comparison_calculate');
   }
 }
 
@@ -292,7 +292,7 @@ function updateBonusCalculation(event) {
 
   // Метрика
   if (count === 3 && typeof ym !== 'undefined') {
-    ym(XXXXXXXX, 'reachGoal', 'bonus_selected_3');
+    ym('XXXXXXXX', 'reachGoal', 'bonus_selected_3');
   }
 }
 
@@ -374,7 +374,7 @@ function quickCalculate() {
 
   // Метрика
   if (typeof ym !== 'undefined') {
-    ym(XXXXXXXX, 'reachGoal', 'quick_calculate');
+    ym('XXXXXXXX', 'reachGoal', 'quick_calculate');
   }
 }
 
@@ -401,7 +401,7 @@ function sendComparisonResults() {
     showNotification(`Расчёт отправлен на ${email}`, 'success');
     
     if (typeof ym !== 'undefined') {
-      ym(XXXXXXXX, 'reachGoal', 'calculator_email_send');
+      ym('XXXXXXXX', 'reachGoal', 'calculator_email_send');
     }
   }, 1500);
 }

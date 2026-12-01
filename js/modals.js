@@ -16,7 +16,7 @@ function openModal(modalId) {
 
   // Отправить событие в Яндекс.Метрику
   if (typeof ym !== 'undefined') {
-    ym(XXXXXXXX, 'reachGoal', `modal_open_${modalId}`);
+    ym('XXXXXXXX', 'reachGoal', `modal_open_${modalId}`);
   }
 
   // Фокус на первое поле ввода
@@ -105,7 +105,7 @@ function openProjectModal(projectId) {
 
   // Метрика
   if (typeof ym !== 'undefined') {
-    ym(XXXXXXXX, 'reachGoal', 'project_view');
+    ym('XXXXXXXX', 'reachGoal', 'project_view');
   }
 }
 
@@ -269,7 +269,7 @@ function downloadProject() {
   showNotification('Планировка отправлена на вашу почту', 'success');
   
   if (typeof ym !== 'undefined') {
-    ym(XXXXXXXX, 'reachGoal', 'download_project');
+    ym('XXXXXXXX', 'reachGoal', 'download_project');
   }
 }
 
@@ -304,7 +304,7 @@ function handleFileUpload(e) {
     showNotification('Файл успешно загружен. Мы свяжемся с вами в течение 30 минут.', 'success');
     
     if (typeof ym !== 'undefined') {
-      ym(XXXXXXXX, 'reachGoal', 'file_upload');
+      ym('XXXXXXXX', 'reachGoal', 'file_upload');
     }
   }, 2000);
 }
@@ -341,7 +341,7 @@ function openVideoModal(videoUrl) {
   document.body.style.overflow = 'hidden';
 
   if (typeof ym !== 'undefined') {
-    ym(XXXXXXXX, 'reachGoal', 'video_view');
+    ym('XXXXXXXX', 'reachGoal', 'video_view');
   }
 }
 
