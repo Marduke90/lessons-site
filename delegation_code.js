@@ -54,12 +54,6 @@ document.addEventListener('click', function(e) {
     case 'prevLightboxImage':
       prevLightboxImage();
       break;
-    case 'claimDiscount':
-      claimDiscount();
-      break;
-    case 'closeDiscountPopup':
-      closeDiscountPopup();
-      break;
     case 'openVideoModal':
       break;
     case 'toggleMobileMenu':
@@ -88,12 +82,6 @@ document.addEventListener('click', function(e) {
       break;
     case 'openModal':
       if (modalId) openModal(modalId);
-      break;
-    case 'claimDiscount':
-      claimDiscount();
-      break;
-    case 'closeDiscountPopup':
-      closeDiscountPopup();
       break;
     case 'openVideoModal':
       break;

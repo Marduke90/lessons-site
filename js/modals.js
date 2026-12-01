@@ -443,6 +443,57 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ==========================================
+   ОБРАБОТКА ФОРМЫ ЛИД-МАГНИТА
+   ========================================== */
+
+function submitLeadMagnet(e) {
+  e.preventDefault();
+  
+  const form = e.target;
+  const formData = new FormData(form);
+  const data = Object.fromEntries(formData);
+  
+  // Валидация
+  if (!data.name || !data.email || !data.phone) {
+    showNotification('Заполните все обязательные поля', 'error');
+    return;
+  }
+  
+  // Email валидация
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(data.email)) {
+    showNotification('Введите корректный email', 'error');
+    return;
+  }
+  
+  // Показать загрузку
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = 'Отправка...';
+  submitBtn.disabled = true;
+  
+  // Имитация отправки на сервер
+  setTimeout(() => {
+    // Здесь должна быть реальная отправка на сервер
+    // fetch('/api/lead-magnet', { method: 'POST', body: JSON.stringify(data) })
+    
+    // Показать успех
+    closeModal('lead-magnet');
+    showNotification('Гайд отправлен на ваш email! Проверьте почту.', 'success');
+    
+    // Метрика
+    if (typeof ym !== 'undefined') {
+      ym(window.ECOSROY_CONFIG?.METRIKA_ID || 'XXXXXXXX', 'reachGoal', 'lead_magnet_download');
+    }
+    
+    // Восстановить кнопку
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
+    form.reset();
+  }, 1500);
+}
+
+/* ==========================================
    ЭКСПОРТ ФУНКЦИЙ
    ========================================== */
 
@@ -458,3 +509,4 @@ window.openLightbox = openLightbox;
 window.closeLightbox = closeLightbox;
 window.nextLightboxImage = nextLightboxImage;
 window.prevLightboxImage = prevLightboxImage;
+window.submitLeadMagnet = submitLeadMagnet;
