@@ -197,6 +197,7 @@
 .quiz__navigation {
   max-width: 800px;
   margin: 0 auto;
+  display: flex;
 }
 
 /* Адаптивность */
